@@ -1,0 +1,79 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Weather Outfit Advisor</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body data-weather="sunny">
+  <div class="weather-scene" aria-hidden="true">
+    <div class="sky sky-sunny"></div>
+    <div class="sky sky-cloudy"></div>
+    <div class="sky sky-rainy"></div>
+    <div class="sky sky-snowy"></div>
+    <div class="sky sky-stormy"></div>
+    <div class="sun"></div>
+    <div class="clouds">
+      <div class="cloud cloud-one"></div>
+      <div class="cloud cloud-two"></div>
+      <div class="cloud cloud-three"></div>
+    </div>
+    <div class="rain"></div>
+    <div class="snow"></div>
+  </div>
+
+  <main>
+    <h1>Weather Outfit Advisor</h1>
+    <p>Find today's weather and what to wear.</p>
+
+    <div class="search-panel">
+      <div class="search-field">
+        <label for="country-scope">Search region</label>
+        <select id="country-scope" name="country-scope">
+          <option value="US">United States</option>
+          <option value="">Worldwide</option>
+        </select>
+      </div>
+
+      <form id="location-form" class="search-field">
+        <label for="location">Where do you live?</label>
+        <input id="location" name="location" type="text" placeholder="City or ZIP code" required>
+        <button type="submit">Get weather and advice</button>
+      </form>
+
+      <p>Or <button id="use-location" type="button">use my exact location</button></p>
+
+      <form id="choice-form" class="search-field" hidden>
+        <label for="place-select">Multiple locations found. Choose yours:</label>
+        <select id="place-select" required></select>
+        <button type="submit">Use this location</button>
+      </form>
+
+      <p id="status" role="status"></p>
+    </div>
+
+    <p id="location-summary" aria-live="polite"></p>
+
+    <div class="results-grid">
+      <section aria-labelledby="weather-heading">
+        <h2 id="weather-heading">Today's weather</h2>
+        <div id="weather-results">Enter a location to see the weather.</div>
+      </section>
+      <section aria-labelledby="adult-heading">
+        <h2 id="adult-heading">For adults</h2>
+        <div id="adult-results">Clothing advice will appear here.</div>
+      </section>
+      <section aria-labelledby="kids-heading">
+        <h2 id="kids-heading">For kids</h2>
+        <div id="kids-results">Clothing advice will appear here.</div>
+      </section>
+      <section aria-labelledby="pack-heading">
+        <h2 id="pack-heading">Pack for later</h2>
+        <div id="pack-results">Suggestions for later today will appear here.</div>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
